@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="فضل الاستغفار — رحلة مع أعظم ذكرٍ يفتح أبواب السماء، ويمحو الذنوب، ويجلب الرزق والطمأنينة. آيات وأحاديث وقصص وعدّاد استغفار.">
+<meta name="theme-color" content="#1B4332">
+<title>فضل الاستغفار — باب الرحمة والفرج</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8D48B;
+  --gold-dark: #A07D2E;
+  --green-deep: #1B4332;
+  --green-mid: #2D6A4F;
+  --green-soft: #40916C;
+  --green-light: #74C69D;
+  --cream: #FDF6E3;
+  --cream-dark: #F5EDDA;
+  --text-dark: #2C2417;
+  --text-mid: #5C4A2A;
+  --text-light: #8A7553;
+  --white: #FFFFFF;
+  --card-bg: #FFFFFF;
+  --surface: #FDF6E3;
+  --surface-alt: #F5EDDA;
+  --shadow-soft: 0 4px 30px rgba(27, 67, 50, 0.08);
+  --shadow-card: 0 8px 40px rgba(27, 67, 50, 0.12);
+  --ring-track: rgba(27, 67, 50, 0.10);
+}
+
+/* ===== DARK THEME ===== */
+html[data-theme="dark"] {
+  --cream: #0E1B14;
+  --cream-dark: #0A1510;
+  --card-bg: #15271D;
+  --surface: #0E1B14;
+  --surface-alt: #0A1510;
+  --text-dark: #ECE3CE;
+  --text-mid: #C4B896;
+  --text-light: #9A8B6A;
+  --white: #15271D;
+  --green-deep: #0A1A12;
+  --green-mid: #16382A;
+  --shadow-soft: 0 4px 30px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 8px 40px rgba(0, 0, 0, 0.5);
+  --ring-track: rgba(201, 168, 76, 0.15);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  line-height: 1.9;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+::selection { background: var(--gold); color: var(--green-deep); }
+
+/* Accessible focus */
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.pattern-overlay {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0; opacity: 0.03;
+  background-image: repeating-conic-gradient(var(--green-deep) 0% 25%, transparent 0% 50%) 0 0 / 60px 60px;
+}
+
+/* ===== READING PROGRESS BAR ===== */
+.progress-bar {
+  position: fixed; top: 0; right: 0; height: 4px; width: 0%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+  z-index: 200; transition: width 0.1s linear;
+  box-shadow: 0 0 10px rgba(201,168,76,0.6);
+}
+
+/* ===== NAV ===== */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 0.8rem 1.5rem; transition: all 0.5s ease;
+  display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+}
+.navbar.scrolled { background: rgba(13,40,24,0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 4px 30px rgba(0,0,0,0.25); }
+.nav-links { display: flex; gap: 0.3rem; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; max-width: 100%; }
+.nav-links::-webkit-scrollbar { display: none; }
+.navbar a { color: var(--white); color: #fff; text-decoration: none; font-size: 0.86rem; font-weight: 500; padding: 0.4rem 0.9rem; border-radius: 30px; transition: all 0.3s; border: 1px solid transparent; white-space: nowrap; }
+html[data-theme="dark"] .navbar a { color: #fff; }
+.navbar a:hover { background: rgba(201,168,76,0.2); border-color: var(--gold); color: var(--gold-light); }
+.navbar a.active { background: var(--gold); color: var(--green-deep); border-color: var(--gold); font-weight: 700; }
+
+.theme-toggle {
+  flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(201,168,76,0.4);
+  background: rgba(201,168,76,0.12); color: var(--gold-light); cursor: pointer; font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center; transition: all 0.3s; margin-right: 0.4rem;
+}
+.theme-toggle:hover { background: rgba(201,168,76,0.25); transform: rotate(20deg) scale(1.05); }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  position: relative; background: linear-gradient(165deg, #1B4332 0%, #0D2818 40%, #163B2B 70%, #2D6A4F 100%);
+  overflow: hidden; padding: 2rem;
+}
+.hero::before {
+  content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.08) 0%, transparent 50%), radial-gradient(ellipse at 70% 30%, rgba(116,198,157,0.06) 0%, transparent 40%);
+  animation: heroGlow 12s ease-in-out infinite alternate;
+}
+@keyframes heroGlow { 0%{transform:translate(0,0) rotate(0deg)} 100%{transform:translate(-3%,3%) rotate(3deg)} }
+
+/* floating particles */
+.particles { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.particle { position: absolute; bottom: -10px; width: 6px; height: 6px; background: var(--gold-light); border-radius: 50%; opacity: 0; animation: floatUp linear infinite; box-shadow: 0 0 8px rgba(232,212,139,0.8); }
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(-105vh) scale(1); opacity: 0; }
+}
+
+.hero-decoration { position: absolute; border: 1px solid rgba(201,168,76,0.1); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%); animation: decorSpin 60s linear infinite; }
+.hero-decoration:nth-child(1) { width: 500px; height: 500px; }
+.hero-decoration:nth-child(2) { width: 600px; height: 600px; animation-duration: 80s; animation-direction: reverse; border-style: dashed; }
+.hero-decoration:nth-child(3) { width: 400px; height: 400px; animation-duration: 45s; border-color: rgba(116,198,157,0.08); }
+@keyframes decorSpin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+.hero-content { position: relative; z-index: 2; }
+.bismillah { font-family: 'Scheherazade New', serif; font-size: 2.2rem; color: var(--gold); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 1s 0.3s forwards; text-shadow: 0 0 40px rgba(201,168,76,0.3); }
+.hero h1 { font-family: 'Amiri', serif; font-size: clamp(2.5rem,6vw,5rem); color: #fff; font-weight: 700; margin-bottom: 0.5rem; opacity: 0; animation: fadeUp 1s 0.6s forwards; }
+.hero h1 span { color: var(--gold); display: block; font-size: 0.6em; font-weight: 400; margin-top: 0.3em; }
+.hero-subtitle { font-size: 1.3rem; color: var(--green-light); max-width: 600px; margin: 1.5rem auto; font-weight: 300; opacity: 0; animation: fadeUp 1s 0.9s forwards; }
+.hero-verse { font-family: 'Scheherazade New', serif; font-size: 1.6rem; color: var(--gold-light); max-width: 700px; margin: 2rem auto; padding: 1.5rem 2rem; border: 1px solid rgba(201,168,76,0.2); border-radius: 20px; background: rgba(201,168,76,0.05); opacity: 0; animation: fadeUp 1s 1.2s forwards; line-height: 2.2; backdrop-filter: blur(4px); }
+.hero-verse cite { display: block; font-family: 'Tajawal', sans-serif; font-size: 0.85rem; color: var(--green-light); margin-top: 0.8rem; font-style: normal; }
+.hero-cta { display: inline-flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 1rem; opacity: 0; animation: fadeUp 1s 1.35s forwards; }
+.hero-cta a { text-decoration: none; padding: 0.8rem 2rem; border-radius: 40px; font-weight: 700; font-size: 1rem; transition: all 0.3s; }
+.hero-cta .btn-primary { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #fff; box-shadow: 0 8px 25px rgba(201,168,76,0.35); }
+.hero-cta .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(201,168,76,0.5); }
+.hero-cta .btn-ghost { border: 1px solid rgba(201,168,76,0.5); color: var(--gold-light); }
+.hero-cta .btn-ghost:hover { background: rgba(201,168,76,0.15); transform: translateY(-3px); }
+
+.scroll-indicator { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); color: var(--gold); opacity: 0; animation: fadeUp 1s 1.6s forwards, bounce 2s 2.5s infinite; font-size: 0.9rem; text-align: center; z-index: 2; }
+.scroll-indicator .arrow { display: block; font-size: 1.5rem; margin-top: 0.3rem; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(25px)} to{opacity:1;transform:translateY(0)} }
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-10px)} }
+
+/* ===== SECTIONS ===== */
+section { position: relative; z-index: 1; padding: 5rem 2rem; }
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-header .section-icon { font-size: 2.5rem; margin-bottom: 1rem; display: inline-block; animation: gentleFloat 4s ease-in-out infinite; }
+@keyframes gentleFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.section-header h2 { font-family: 'Amiri', serif; font-size: clamp(2rem,4vw,3rem); color: var(--green-deep); margin-bottom: 0.8rem; }
+html[data-theme="dark"] .section-header h2 { color: var(--gold-light); }
+.section-header p { color: var(--text-mid); font-size: 1.15rem; max-width: 650px; margin: 0 auto; font-weight: 300; }
+.section-divider { width: 80px; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 1rem auto; border-radius: 2px; }
+
+/* ===== HOOK ===== */
+.hook-section { background: linear-gradient(180deg, var(--cream) 0%, var(--surface-alt) 100%); padding: 5rem 2rem 4rem; }
+.hook-container { max-width: 820px; margin: 0 auto; }
+.hook-question { text-align: center; font-family: 'Amiri', serif; font-size: clamp(1.6rem,3.5vw,2.4rem); color: var(--green-deep); margin-bottom: 2.5rem; line-height: 1.8; }
+html[data-theme="dark"] .hook-question { color: var(--gold-light); }
+.hook-question em { color: var(--gold-dark); font-style: normal; font-weight: 700; }
+.hook-body { font-size: 1.15rem; color: var(--text-mid); line-height: 2.3; text-align: center; margin-bottom: 2.5rem; }
+.hook-body strong { color: var(--green-deep); }
+html[data-theme="dark"] .hook-body strong { color: var(--gold-light); }
+.hook-wins { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin: 2.5rem 0; }
+.hook-win { background: var(--card-bg); border-radius: 20px; padding: 1.8rem 1.5rem; text-align: center; box-shadow: var(--shadow-soft); border: 1px solid rgba(201,168,76,0.08); transition: transform 0.4s, box-shadow 0.4s; }
+.hook-win:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); }
+.hook-win .hw-icon { font-size: 2.2rem; margin-bottom: 0.8rem; display: block; }
+.hook-win h4 { font-family: 'Amiri', serif; color: var(--green-deep); font-size: 1.2rem; margin-bottom: 0.5rem; }
+html[data-theme="dark"] .hook-win h4 { color: var(--gold-light); }
+.hook-win p { font-size: 0.95rem; color: var(--text-mid); line-height: 1.8; }
+
+.hook-promise { text-align: center; margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, #1B4332, #2D6A4F); border-radius: 24px; color: #fff; box-shadow: 0 12px 40px rgba(27,67,50,0.2); }
+.hook-promise p { font-size: 1.2rem; line-height: 2; font-weight: 300; }
+.hook-promise strong { color: var(--gold-light); font-weight: 700; }
+.hook-promise .cta-arrow { display: inline-block; margin-top: 1.2rem; color: var(--gold); font-size: 1rem; text-decoration: none; border: 1px solid var(--gold); padding: 0.6rem 2rem; border-radius: 30px; transition: all 0.3s; }
+.hook-promise .cta-arrow:hover { background: var(--gold); color: var(--green-deep); }
+
+/* ===== INTRO CARDS ===== */
+.intro-section { background: linear-gradient(180deg, var(--surface-alt) 0%, var(--cream) 100%); }
+.intro-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+.intro-card { background: var(--card-bg); border-radius: 24px; padding: 2.5rem; box-shadow: var(--shadow-soft); border: 1px solid rgba(201,168,76,0.1); transition: transform 0.4s, box-shadow 0.4s; position: relative; overflow: hidden; }
+.intro-card::after { content: ''; position: absolute; top: 0; right: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--gold), transparent); transform: scaleX(0); transform-origin: right; transition: transform 0.4s; }
+.intro-card:hover::after { transform: scaleX(1); }
+.intro-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); }
+.intro-card .card-icon { width: 60px; height: 60px; background: linear-gradient(135deg, #1B4332, #2D6A4F); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 1.5rem; box-shadow: 0 8px 25px rgba(27,67,50,0.2); }
+.intro-card h3 { font-family: 'Amiri', serif; font-size: 1.5rem; color: var(--green-deep); margin-bottom: 1rem; }
+html[data-theme="dark"] .intro-card h3 { color: var(--gold-light); }
+.intro-card p { color: var(--text-mid); font-size: 1.05rem; line-height: 2; }
+
+/* ===== QURAN ===== */
+.quran-section { background: linear-gradient(170deg, #1B4332 0%, #0D2818 100%); color: #fff; }
+.quran-section .section-header h2 { color: var(--gold); }
+.quran-section .section-header p { color: var(--green-light); }
+.quran-cards { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 2.5rem; }
+.quran-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.15); border-radius: 24px; padding: 2.5rem; position: relative; overflow: hidden; transition: border-color 0.4s, transform 0.4s; }
+.quran-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); }
+.quran-card::before { content: '\FDFE'; position: absolute; top: -10px; right: 15px; font-family: 'Scheherazade New', serif; font-size: 5rem; color: rgba(201,168,76,0.08); }
+.quran-card .verse { font-family: 'Scheherazade New', serif; font-size: 1.7rem; color: var(--gold-light); line-height: 2.4; margin-bottom: 1.2rem; text-align: center; }
+.quran-card .reference { display: inline-block; background: rgba(201,168,76,0.12); color: var(--gold); padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.9rem; margin-bottom: 1rem; }
+.quran-card .explanation { color: rgba(255,255,255,0.75); font-size: 1.05rem; line-height: 2; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.2rem; margin-top: 0.5rem; }
+
+/* ===== HADITH ===== */
+.hadith-section { background: var(--cream); }
+.hadith-cards { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 2rem; }
+.hadith-card { background: var(--card-bg); border-radius: 24px; padding: 2.5rem; box-shadow: var(--shadow-soft); border-right: 5px solid var(--gold); position: relative; transition: transform 0.4s, box-shadow 0.4s; }
+.hadith-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-card); }
+.hadith-card .hadith-number { position: absolute; top: -12px; left: 20px; width: 40px; height: 40px; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; box-shadow: 0 4px 15px rgba(201,168,76,0.4); }
+.hadith-card .hadith-text { font-family: 'Amiri', serif; font-size: 1.25rem; color: var(--green-deep); line-height: 2.2; margin-bottom: 1rem; }
+html[data-theme="dark"] .hadith-card .hadith-text { color: var(--gold-light); }
+.hadith-card .hadith-source { font-size: 0.9rem; color: var(--text-light); padding: 0.4rem 1rem; background: var(--surface); border-radius: 12px; display: inline-block; margin-bottom: 1rem; }
+.hadith-card .hadith-explanation { color: var(--text-mid); font-size: 1rem; line-height: 1.9; }
+
+/* ===== BENEFITS ===== */
+.benefits-section { background: linear-gradient(180deg, var(--surface-alt) 0%, var(--cream) 100%); }
+.benefits-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+.benefit-item { background: var(--card-bg); border-radius: 20px; padding: 2rem; text-align: center; box-shadow: var(--shadow-soft); transition: transform 0.4s, box-shadow 0.4s; border: 1px solid rgba(201,168,76,0.08); }
+.benefit-item:hover { transform: translateY(-8px) scale(1.02); box-shadow: var(--shadow-card); }
+.benefit-item .benefit-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; transition: transform 0.4s; }
+.benefit-item:hover .benefit-icon { transform: scale(1.2) rotate(-5deg); }
+.benefit-item h4 { font-family: 'Amiri', serif; font-size: 1.3rem; color: var(--green-deep); margin-bottom: 0.8rem; }
+html[data-theme="dark"] .benefit-item h4 { color: var(--gold-light); }
+.benefit-item p { color: var(--text-mid); font-size: 0.95rem; line-height: 1.8; }
+
+/* ===== GALLERY ===== */
+.gallery-section { background: var(--surface-alt); padding: 5rem 2rem; }
+.gallery-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.gallery-card { border-radius: 20px; overflow: hidden; position: relative; height: 320px; box-shadow: var(--shadow-card); transition: transform 0.4s; }
+.gallery-card:hover { transform: scale(1.03); }
+.gallery-card .gallery-bg { width: 100%; height: 100%; background-size: cover; background-position: center; transition: transform 0.6s; }
+.gallery-card:hover .gallery-bg { transform: scale(1.08); }
+.gallery-card .gallery-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(27,67,50,0.92)); padding: 3rem 1.5rem 1.5rem; color: #fff; }
+.gallery-card .gallery-overlay h4 { font-family: 'Amiri', serif; font-size: 1.2rem; color: var(--gold-light); }
+.gallery-card .gallery-overlay p { font-size: 0.9rem; color: rgba(255,255,255,0.8); margin-top: 0.3rem; }
+
+/* ===== STORIES ===== */
+.stories-section { background: linear-gradient(170deg, var(--surface) 0%, var(--cream) 100%); }
+.stories-container { max-width: 900px; margin: 0 auto; }
+.story-card { background: var(--card-bg); border-radius: 24px; padding: 2.5rem; margin-bottom: 2rem; box-shadow: var(--shadow-soft); border: 1px solid rgba(201,168,76,0.08); transition: box-shadow 0.4s, transform 0.4s; }
+.story-card:hover { box-shadow: var(--shadow-card); transform: translateY(-4px); }
+.story-card .story-country { display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, #1B4332, #2D6A4F); color: #fff; padding: 0.4rem 1.2rem; border-radius: 30px; font-size: 0.9rem; margin-bottom: 1.2rem; }
+.story-card .story-country .flag { font-size: 1.2rem; }
+.story-card h4 { font-family: 'Amiri', serif; font-size: 1.5rem; color: var(--green-deep); margin-bottom: 1rem; }
+html[data-theme="dark"] .story-card h4 { color: var(--gold-light); }
+.story-card p { color: var(--text-mid); font-size: 1.05rem; line-height: 2.1; }
+.story-card .story-lesson { margin-top: 1.2rem; padding: 1rem 1.5rem; background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03)); border-radius: 16px; border-right: 4px solid var(--gold); }
+.story-card .story-lesson strong { color: var(--gold-dark); font-size: 0.95rem; }
+html[data-theme="dark"] .story-card .story-lesson strong { color: var(--gold-light); }
+.story-card .story-lesson p { font-size: 0.95rem; margin-top: 0.3rem; }
+
+/* ===== VIDEOS ===== */
+.videos-section { background: linear-gradient(170deg, #1B4332, #0D2818); color: #fff; }
+.videos-section .section-header h2 { color: var(--gold); }
+.videos-section .section-header p { color: var(--green-light); }
+.video-category-label { max-width: 1100px; margin: 0 auto 1.5rem; font-family: 'Amiri', serif; font-size: 1.4rem; color: var(--gold-light); padding-bottom: 0.5rem; border-bottom: 1px solid rgba(201,168,76,0.15); }
+.videos-grid { max-width: 1100px; margin: 0 auto 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+.video-card { background: rgba(255,255,255,0.05); border-radius: 20px; overflow: hidden; border: 1px solid rgba(201,168,76,0.12); transition: transform 0.4s, border-color 0.4s; }
+.video-card:hover { transform: translateY(-5px); border-color: rgba(201,168,76,0.3); }
+.video-card .video-wrapper { position: relative; width: 100%; padding-bottom: 56.25%; background: #000; }
+.video-card .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+.video-card .video-info { padding: 1.2rem 1.5rem; }
+.video-card .video-info h4 { font-family: 'Amiri', serif; font-size: 1.1rem; color: var(--gold-light); margin-bottom: 0.4rem; }
+.video-card .video-info p { color: rgba(255,255,255,0.6); font-size: 0.88rem; }
+
+/* ===== COUNTER ===== */
+.counter-section { background: linear-gradient(180deg, var(--cream) 0%, var(--surface-alt) 100%); text-align: center; }
+.counter-widget { max-width: 520px; margin: 0 auto; background: var(--card-bg); border-radius: 32px; padding: 3rem 2.5rem; box-shadow: var(--shadow-card); border: 2px solid rgba(201,168,76,0.15); }
+.counter-ring-wrap { position: relative; width: 220px; height: 220px; margin: 0 auto 1.5rem; }
+.counter-ring { transform: rotate(-90deg) scaleX(-1); width: 100%; height: 100%; }
+.counter-ring circle { fill: none; stroke-width: 12; stroke-linecap: round; }
+.counter-ring .ring-track { stroke: var(--ring-track); }
+.counter-ring .ring-progress { stroke: url(#ringGrad); transition: stroke-dashoffset 0.5s ease; }
+.counter-ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.counter-display { font-family: 'Amiri', serif; font-size: 3.6rem; color: var(--green-deep); font-weight: 700; transition: transform 0.2s; line-height: 1; }
+html[data-theme="dark"] .counter-display { color: var(--gold-light); }
+.counter-display.pulse { transform: scale(1.15); }
+.counter-goal-label { font-size: 0.85rem; color: var(--text-light); margin-top: 0.4rem; }
+.counter-label { font-size: 1.05rem; color: var(--text-mid); margin-bottom: 1.5rem; }
+.counter-btn { width: 130px; height: 130px; border-radius: 50%; border: none; background: linear-gradient(135deg, #1B4332, #2D6A4F); color: #fff; font-family: 'Scheherazade New', serif; font-size: 1.15rem; cursor: pointer; box-shadow: 0 8px 30px rgba(27,67,50,0.3); transition: all 0.15s; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; line-height: 1.4; user-select: none; -webkit-tap-highlight-color: transparent; }
+.counter-btn:hover { transform: scale(1.06); box-shadow: 0 12px 40px rgba(27,67,50,0.4); }
+.counter-btn:active { transform: scale(0.92); }
+.counter-stats { display: flex; gap: 1rem; justify-content: center; margin-bottom: 1.5rem; }
+.counter-stat { flex: 1; max-width: 130px; background: var(--surface); border-radius: 16px; padding: 0.8rem; }
+.counter-stat .cs-num { font-family: 'Amiri', serif; font-size: 1.6rem; color: var(--gold-dark); font-weight: 700; }
+html[data-theme="dark"] .counter-stat .cs-num { color: var(--gold-light); }
+.counter-stat .cs-label { font-size: 0.78rem; color: var(--text-light); }
+.counter-goals { display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 1.2rem; flex-wrap: wrap; }
+.goal-chip { background: var(--surface); border: 1px solid rgba(201,168,76,0.25); color: var(--text-mid); padding: 0.35rem 1rem; border-radius: 20px; cursor: pointer; font-family: 'Tajawal', sans-serif; font-size: 0.85rem; transition: all 0.3s; }
+.goal-chip:hover { border-color: var(--gold); }
+.goal-chip.active { background: var(--gold); color: #fff; border-color: var(--gold); font-weight: 700; }
+.counter-controls { display: flex; gap: 1rem; justify-content: center; }
+.counter-reset { background: none; border: 1px solid var(--gold); color: var(--gold-dark); padding: 0.5rem 1.5rem; border-radius: 30px; cursor: pointer; font-family: 'Tajawal', sans-serif; font-size: 0.9rem; transition: all 0.3s; }
+html[data-theme="dark"] .counter-reset { color: var(--gold-light); }
+.counter-reset:hover { background: var(--gold); color: #fff; }
+
+/* milestone toast */
+.toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(150%); background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #fff; padding: 1rem 2rem; border-radius: 40px; box-shadow: 0 10px 40px rgba(201,168,76,0.5); z-index: 300; font-weight: 700; transition: transform 0.5s cubic-bezier(.18,.89,.32,1.28); display: flex; align-items: center; gap: 0.6rem; max-width: 90vw; text-align: center; }
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ===== TIPS ===== */
+.tips-section { background: var(--cream); }
+.tips-container { max-width: 900px; margin: 0 auto; }
+.tip-item { display: flex; gap: 1.5rem; align-items: flex-start; margin-bottom: 2rem; background: var(--card-bg); border-radius: 20px; padding: 2rem; box-shadow: var(--shadow-soft); transition: transform 0.3s, box-shadow 0.3s; }
+.tip-item:hover { transform: translateX(-6px); box-shadow: var(--shadow-card); }
+.tip-number { min-width: 50px; height: 50px; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 1.3rem; font-family: 'Amiri', serif; }
+.tip-content h4 { font-family: 'Amiri', serif; font-size: 1.3rem; color: var(--green-deep); margin-bottom: 0.5rem; }
+html[data-theme="dark"] .tip-content h4 { color: var(--gold-light); }
+.tip-content p { color: var(--text-mid); line-height: 1.9; }
+
+/* ===== DUA ===== */
+.dua-section { background: linear-gradient(135deg, #1B4332, #2D6A4F); text-align: center; padding: 5rem 2rem; }
+.dua-content { max-width: 700px; margin: 0 auto; }
+.dua-text { font-family: 'Scheherazade New', serif; font-size: clamp(1.8rem,4vw,2.5rem); color: var(--gold-light); line-height: 2.4; margin-bottom: 1.5rem; }
+.dua-translation { color: rgba(255,255,255,0.8); font-size: 1.15rem; line-height: 2; margin-bottom: 1rem; }
+.dua-source { color: var(--green-light); font-size: 0.95rem; }
+.dua-copy { margin-top: 1.5rem; background: rgba(201,168,76,0.15); border: 1px solid var(--gold); color: var(--gold-light); padding: 0.6rem 1.8rem; border-radius: 30px; cursor: pointer; font-family: 'Tajawal', sans-serif; font-size: 0.95rem; transition: all 0.3s; }
+.dua-copy:hover { background: var(--gold); color: var(--green-deep); }
+
+/* ===== FOOTER ===== */
+.footer { background: #0A1F14; padding: 3rem 2rem; text-align: center; color: rgba(255,255,255,0.5); }
+.footer p { font-size: 0.95rem; margin-bottom: 0.5rem; }
+.footer .footer-dua { font-family: 'Scheherazade New', serif; font-size: 1.3rem; color: var(--gold); margin-bottom: 1rem; }
+.footer-share { display: flex; gap: 0.8rem; justify-content: center; margin: 1.5rem 0; }
+.footer-share button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(201,168,76,0.3); background: rgba(201,168,76,0.08); color: var(--gold); cursor: pointer; font-size: 1.1rem; transition: all 0.3s; display: flex; align-items: center; justify-content: center; }
+.footer-share button:hover { background: var(--gold); color: var(--green-deep); transform: translateY(-3px); }
+
+/* ===== FLOATING BUTTONS ===== */
+.fab { position: fixed; z-index: 90; border: none; cursor: pointer; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 25px rgba(0,0,0,0.25); transition: all 0.4s cubic-bezier(.18,.89,.32,1.28); opacity: 0; pointer-events: none; transform: scale(0.5); }
+.fab.show { opacity: 1; pointer-events: auto; transform: scale(1); }
+.back-to-top { bottom: 1.5rem; left: 1.5rem; width: 50px; height: 50px; background: var(--green-mid); color: #fff; font-size: 1.3rem; }
+html[data-theme="dark"] .back-to-top { background: var(--gold); color: var(--green-deep); }
+.back-to-top:hover { transform: translateY(-4px); }
+.quick-count { bottom: 1.5rem; right: 1.5rem; width: 64px; height: 64px; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #fff; flex-direction: column; gap: 2px; font-family: 'Scheherazade New', serif; }
+.quick-count .qc-label { font-size: 0.62rem; }
+.quick-count .qc-num { font-family: 'Amiri', serif; font-size: 1.1rem; font-weight: 700; line-height: 1; }
+.quick-count:active { transform: scale(0.9); }
+
+/* ===== ANIMATIONS ===== */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  section { padding: 3.5rem 1.2rem; }
+  .quran-card { padding: 1.8rem; }
+  .quran-card .verse { font-size: 1.4rem; }
+  .hadith-cards { grid-template-columns: 1fr; }
+  .tip-item { flex-direction: column; gap: 1rem; }
+  .counter-widget { padding: 2rem 1.5rem; }
+  .counter-ring-wrap { width: 190px; height: 190px; }
+  .counter-display { font-size: 3rem; }
+  .counter-btn { width: 110px; height: 110px; }
+  .navbar a { font-size: 0.78rem; padding: 0.3rem 0.7rem; }
+  .videos-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-card { height: 260px; }
+  .benefits-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .hook-wins { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) { .hook-wins { grid-template-columns: 1fr; } .counter-stat { padding: 0.6rem; } }
+</style>
+</head>
+<body>
+
+<div class="pattern-overlay"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<nav class="navbar" id="navbar">
+  <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع الليلي" title="الوضع الليلي / النهاري">🌙</button>
+  <div class="nav-links">
+    <a href="#hook">لماذا الاستغفار؟</a>
+    <a href="#intro">ما هو</a>
+    <a href="#quran">آيات</a>
+    <a href="#hadith">أحاديث</a>
+    <a href="#benefits">الفوائد</a>
+    <a href="#stories">قصص</a>
+    <a href="#videos">فيديوهات</a>
+    <a href="#counter">عدّاد</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="particles" id="particles"></div>
+  <div class="hero-decoration"></div>
+  <div class="hero-decoration"></div>
+  <div class="hero-decoration"></div>
+  <div class="hero-content">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+    <h1>فضل الاستغفار<span>باب الرحمة والفرج والبركات</span></h1>
+    <p class="hero-subtitle">رحلة مع أعظم ذكرٍ يفتح أبواب السماء، ويمحو الذنوب، ويجلب الرزق والطمأنينة</p>
+    <div class="hero-verse">
+      ﴿ فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا • يُرْسِلِ السَّمَاءَ عَلَيْكُمْ مِدْرَارًا • وَيُمْدِدْكُمْ بِأَمْوَالٍ وَبَنِينَ ﴾
+      <cite>سورة نوح — الآيات ١٠-١٢</cite>
+    </div>
+    <div class="hero-cta">
+      <a href="#counter" class="btn-primary">ابدأ الاستغفار الآن</a>
+      <a href="#hook" class="btn-ghost">اعرف الفضل</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">اكتشف المزيد<span class="arrow">↓</span></div>
+</section>
+
+<!-- HOOK INTRO -->
+<section class="hook-section" id="hook">
+  <div class="hook-container">
+    <h2 class="hook-question reveal">
+      تخيّل إن في <em>كلمتين بس</em> تقدر تقولهم في أي وقت وأي مكان...<br>
+      يفتحوا لك أبواب الرزق، ويشيلوا عنك الهمّ، ويفرّجوا كربتك 🤍
+    </h2>
+    <p class="hook-body reveal">
+      مش محتاج تكون في المسجد. مش محتاج وضوء. مش محتاج حتى تبطّل اللي بتعمله.<br>
+      <strong>وأنت ماشي، وأنت شغّال، وأنت بتطبخ، وأنت في العربية...</strong><br>
+      بس قول: <strong style="color: var(--gold-dark); font-size: 1.3em;">أستغفر الله</strong><br><br>
+      كلمة بسيطة — لكن أثرها أكبر مما تتخيّل. الاستغفار مش بس بيمحي ذنوب، ده <strong>بيغيّر حياتك بالكامل</strong>. مش كلام نظري — ده وعد الله في كتابه، وسنّة النبي ﷺ، وتجربة ملايين الناس من كل أنحاء العالم.
+    </p>
+    <div class="hook-wins">
+      <div class="hook-win reveal"><span class="hw-icon">💰</span><h4>رزق من حيث لا تحتسب</h4><p>فرص وأبواب مغلقة بتتفتح فجأة — في الشغل، في المال, في العلاقات</p></div>
+      <div class="hook-win reveal"><span class="hw-icon">😮‍💨</span><h4>فرج من كل همّ</h4><p>القلق والضغط والتفكير الزيادة... الاستغفار بيهدّي القلب وبيفرّج الكرب</p></div>
+      <div class="hook-win reveal"><span class="hw-icon">🚪</span><h4>مخرج من كل ضيق</h4><p>لو حاسس إنك محاصر ومفيش حل — الاستغفار هو الباب اللي ماخدتش بالك منه</p></div>
+      <div class="hook-win reveal"><span class="hw-icon">🛡️</span><h4>حماية وأمان</h4><p>الاستغفار حصنك من البلاء والعقوبة — "وما كان الله معذبهم وهم يستغفرون"</p></div>
+    </div>
+    <div class="hook-promise reveal">
+      <p>في الصفحة دي هتلاقي <strong>آيات قرآنية</strong> و<strong>أحاديث نبوية</strong> و<strong>قصص حقيقية</strong> من ناس عادية زيّنا — حياتهم اتغيرت بالاستغفار.<br>وفي الآخر هتلاقي <strong>عدّاد استغفار</strong> تبدأ بيه رحلتك من دلوقتي. 🤲</p>
+      <a href="#intro" class="cta-arrow">يلّا نبدأ ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS ISTIGHFAR -->
+<section class="intro-section" id="intro">
+  <div class="section-header reveal"><span class="section-icon">🤲</span><h2>ما هو الاستغفار؟</h2><div class="section-divider"></div><p>الاستغفار هو طلب المغفرة من الله تعالى، وهو من أعظم العبادات وأحبها إلى الله</p></div>
+  <div class="intro-grid">
+    <div class="intro-card reveal"><div class="card-icon">📖</div><h3>المعنى اللغوي</h3><p>الاستغفار مشتق من كلمة "غفر" أي ستر وحجب. فأنت حين تستغفر تطلب من الله أن يستر ذنوبك ويمحوها ويحجبها عنك. وكأنك تقول: يا رب اغفر لي واسترني برحمتك الواسعة.</p></div>
+    <div class="intro-card reveal"><div class="card-icon">💚</div><h3>المعنى الروحي</h3><p>الاستغفار هو رجوع القلب إلى الله، واعتراف العبد بتقصيره، وثقته بأن ربه غفور رحيم. هو لحظة صدق بين العبد وربه، لا تحتاج مكانًا ولا زمانًا معينًا — فقط قلبٌ صادق ولسانٌ ذاكر.</p></div>
+    <div class="intro-card reveal"><div class="card-icon">⭐</div><h3>صيغ الاستغفار</h3><p>أبسط صيغة هي "أستغفر الله". وأفضل صيغة هي سيد الاستغفار: "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت...". وكل دعاء فيه طلب مغفرة هو استغفار.</p></div>
+  </div>
+</section>
+
+<!-- QURAN -->
+<section class="quran-section" id="quran">
+  <div class="section-header reveal"><span class="section-icon">📖</span><h2>آيات الاستغفار في القرآن الكريم</h2><div class="section-divider"></div><p>ذُكر الاستغفار في القرآن الكريم في مواضع كثيرة، دلالة على عظم مكانته عند الله</p></div>
+  <div class="quran-cards">
+    <div class="quran-card reveal"><div class="verse">﴿ وَمَا كَانَ اللَّهُ لِيُعَذِّبَهُمْ وَأَنتَ فِيهِمْ ۚ وَمَا كَانَ اللَّهُ مُعَذِّبَهُمْ وَهُمْ يَسْتَغْفِرُونَ ﴾</div><span class="reference">سورة الأنفال — الآية ٣٣</span><div class="explanation">آية عظيمة تبين أن الاستغفار أمان من العذاب! ما دام الناس يستغفرون فإن الله لا يعذبهم. فالاستغفار حصن وأمان لك ولمن حولك.</div></div>
+    <div class="quran-card reveal"><div class="verse">﴿ وَالَّذِينَ إِذَا فَعَلُوا فَاحِشَةً أَوْ ظَلَمُوا أَنفُسَهُمْ ذَكَرُوا اللَّهَ فَاسْتَغْفَرُوا لِذُنُوبِهِمْ وَمَن يَغْفِرُ الذُّنُوبَ إِلَّا اللَّهُ ﴾</div><span class="reference">سورة آل عمران — الآية ١٣٥</span><div class="explanation">مهما كان ذنبك كبيرًا، الباب مفتوح دائمًا! هذه الآية تقول لك: إذا أخطأت، لا تيأس، ارجع لله واستغفره. فلا أحد يغفر الذنوب إلا الله.</div></div>
+    <div class="quran-card reveal"><div class="verse">﴿ وَاسْتَغْفِرُوا رَبَّكُمْ ثُمَّ تُوبُوا إِلَيْهِ ۚ إِنَّ رَبِّي رَحِيمٌ وَدُودٌ ﴾</div><span class="reference">سورة هود — الآية ٩٠</span><div class="explanation">الله ليس فقط يغفر، بل هو "ودود" — أي يحبك! تخيل أن رب العالمين يحب أن تعود إليه وتستغفره. ما أرحم الله وما أعظم كرمه!</div></div>
+    <div class="quran-card reveal"><div class="verse">﴿ وَأَنِ اسْتَغْفِرُوا رَبَّكُمْ ثُمَّ تُوبُوا إِلَيْهِ يُمَتِّعْكُم مَّتَاعًا حَسَنًا ﴾</div><span class="reference">سورة هود — الآيتان ٢-٣</span><div class="explanation">الاستغفار مفتاح المتاع الحسن في الدنيا: الصحة والسعادة والرزق والراحة النفسية. ليس فقط ثوابًا في الآخرة، بل نعيمٌ تعيشه اليوم!</div></div>
+    <div class="quran-card reveal"><div class="verse">﴿ وَمَن يَعْمَلْ سُوءًا أَوْ يَظْلِمْ نَفْسَهُ ثُمَّ يَسْتَغْفِرِ اللَّهَ يَجِدِ اللَّهَ غَفُورًا رَّحِيمًا ﴾</div><span class="reference">سورة النساء — الآية ١١٠</span><div class="explanation">وعدٌ أكيد من الله: استغفِر تجدْه غفورًا رحيمًا. لا يوجد ذنب أكبر من رحمة الله. الشرط الوحيد هو أن تستغفر بصدق وإخلاص.</div></div>
+  </div>
+</section>
+
+<!-- HADITH -->
+<section class="hadith-section" id="hadith">
+  <div class="section-header reveal"><span class="section-icon">🕌</span><h2>أحاديث نبوية في فضل الاستغفار</h2><div class="section-divider"></div><p>النبي ﷺ كان أكثر الناس استغفارًا رغم أنه معصوم، فكيف بنا نحن؟</p></div>
+  <div class="hadith-cards">
+    <div class="hadith-card reveal"><span class="hadith-number">١</span><div class="hadith-text">قال رسول الله ﷺ: «مَن لَزِمَ الاستغفارَ جعلَ اللَّهُ لَهُ من كلِّ ضيقٍ مخرجًا، ومن كلِّ همٍّ فرجًا، ورزقَهُ من حيثُ لا يحتسِبُ»</div><span class="hadith-source">رواه أبو داود</span><div class="hadith-explanation">ثلاث هدايا ربانية لمن يداوم على الاستغفار: مخرج من كل ضيق، فرج من كل هم، ورزق من حيث لا يتوقع.</div></div>
+    <div class="hadith-card reveal"><span class="hadith-number">٢</span><div class="hadith-text">قال رسول الله ﷺ: «واللَّهِ إنِّي لأستغفرُ اللَّهَ وأتوبُ إليهِ في اليومِ أكثرَ من سبعينَ مرَّةً»</div><span class="hadith-source">رواه البخاري</span><div class="hadith-explanation">النبي ﷺ المغفور له ما تقدم من ذنبه وما تأخر كان يستغفر أكثر من ٧٠ مرة في اليوم! هذا يدلك على عظمة الاستغفار.</div></div>
+    <div class="hadith-card reveal"><span class="hadith-number">٣</span><div class="hadith-text">قال رسول الله ﷺ: «سيِّدُ الاستغفارِ أن يقولَ العبدُ: اللَّهمَّ أنتَ ربِّي لا إلهَ إلَّا أنتَ، خلَقتَني وأنا عبدُكَ، وأنا على عَهدِكَ ووعدِكَ ما استطَعتُ...»</div><span class="hadith-source">رواه البخاري</span><div class="hadith-explanation">هذا أفضل دعاء للاستغفار. من قاله موقنًا به حين يُمسي ومات من ليلته دخل الجنة، ومن قاله حين يُصبح ومات من يومه دخل الجنة.</div></div>
+    <div class="hadith-card reveal"><span class="hadith-number">٤</span><div class="hadith-text">قال رسول الله ﷺ: «إنَّ اللَّهَ عزَّ وجلَّ يبسُطُ يدَهُ باللَّيلِ ليتوبَ مُسيءُ النَّهارِ، ويبسُطُ يدَهُ بالنَّهارِ ليتوبَ مُسيءُ اللَّيلِ»</div><span class="hadith-source">رواه مسلم</span><div class="hadith-explanation">الله لا يغلق بابه أبدًا! سواء أخطأت بالليل أو النهار، يد الله ممدودة لتقبل توبتك واستغفارك.</div></div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits-section" id="benefits">
+  <div class="section-header reveal"><span class="section-icon">✨</span><h2>فوائد الاستغفار وثمراته</h2><div class="section-divider"></div><p>الاستغفار ليس مجرد كلمات تُقال، بل هو مفتاح لكنوز عظيمة في الدنيا والآخرة</p></div>
+  <div class="benefits-grid">
+    <div class="benefit-item reveal"><span class="benefit-icon">🌧️</span><h4>نزول المطر والبركة</h4><p>يُرسل الله السماء مدرارًا بالاستغفار</p></div>
+    <div class="benefit-item reveal"><span class="benefit-icon">💰</span><h4>سعة الرزق</h4><p>يفتح الله أبواب الرزق من حيث لا تحتسب</p></div>
+    <div class="benefit-item reveal"><span class="benefit-icon">😌</span><h4>راحة البال</h4><p>يُزيل الهموم ويملأ القلب بالسكينة والطمأنينة</p></div>
+    <div class="benefit-item reveal"><span class="benefit-icon">💪</span><h4>القوة والصحة</h4><p>يزيدكم قوة إلى قوتكم كما قال هود عليه السلام</p></div>
+    <div class="benefit-item reveal"><span class="benefit-icon">🛡️</span><h4>أمان من العذاب</h4><p>وما كان الله معذبهم وهم يستغفرون</p></div>
+    <div class="benefit-item reveal"><span class="benefit-icon">👨‍👩‍👧‍👦</span><h4>الذرية الصالحة</h4><p>ويمددكم بأموال وبنين — سبب للذرية الطيبة</p></div>
+    <div class="benefit-item reveal"><span class="benefit-icon">🚪</span><h4>المخرج من الضيق</h4><p>جعل الله لمن لزم الاستغفار من كل ضيق مخرجًا</p></div>
+    <div class="benefit-item reveal"><span class="benefit-icon">🌿</span><h4>حُسن الخاتمة</h4><p>من داوم على الاستغفار كان من أهل الجنة بإذن الله</p></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="section-header reveal"><span class="section-icon">🖼️</span><h2>صور تأملية</h2><div class="section-divider"></div><p>مشاهد من خلق الله تذكّرنا بعظمته ورحمته وفضل الرجوع إليه</p></div>
+  <div class="gallery-grid">
+    <div class="gallery-card reveal">
+      <div class="gallery-bg" style="background-image: url('https://images.unsplash.com/photo-1542816417-0983c9c9ad53?w=600&h=450&fit=crop&q=80');"></div>
+      <div class="gallery-overlay"><h4>السجود والخشوع</h4><p>أقرب ما يكون العبد من ربه وهو ساجد</p></div>
+    </div>
+    <div class="gallery-card reveal">
+      <div class="gallery-bg" style="background-image: url('https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=600&h=450&fit=crop&q=80');"></div>
+      <div class="gallery-overlay"><h4>يُرسل السماء مدرارًا</h4><p>الاستغفار مفتاح الخيرات من السماء</p></div>
+    </div>
+    <div class="gallery-card reveal">
+      <div class="gallery-bg" style="background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&h=450&fit=crop&q=80');"></div>
+      <div class="gallery-overlay"><h4>تأمّل في خلق الله</h4><p>في كل نبتة وزهرة آية تدل على عظمة الخالق</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section class="stories-section" id="stories">
+  <div class="section-header reveal"><span class="section-icon">📚</span><h2>قصص حقيقية عن أثر الاستغفار</h2><div class="section-divider"></div><p>تجارب حقيقية من مختلف البلدان تُثبت أن الاستغفار يصنع المعجزات</p></div>
+  <div class="stories-container">
+    <div class="story-card reveal"><div class="story-country"><span class="flag">🇸🇦</span>السعودية</div><h4>التاجر الذي أفلس ثم عاد أقوى</h4><p>يحكي أحد التجار من مدينة جدة أنه تعرض لخسارة مالية كبيرة كادت تنهي تجارته بالكامل. نصحه والده بالمداومة على الاستغفار ألف مرة يوميًا. يقول: "بعد شهرين من المداومة، جاءتني فرصة تجارية لم أكن أحلم بها. خلال سنة واحدة عوّض الله خسارتي أضعافًا مضاعفة."</p><div class="story-lesson"><strong>✦ العبرة:</strong><p>الاستغفار مفتاح الرزق — "ورزقه من حيث لا يحتسب"</p></div></div>
+    <div class="story-card reveal"><div class="story-country"><span class="flag">🇪🇬</span>مصر</div><h4>الأم التي شُفي ابنها</h4><p>تروي سيدة من القاهرة أن ابنها أُصيب بمرض نادر وحار الأطباء في علاجه. بدأت تستغفر ليلًا ونهارًا. تقول: "بعد ثلاثة أشهر، تفاجأ الأطباء بتحسن حالته بشكل غير متوقع طبيًا."</p><div class="story-lesson"><strong>✦ العبرة:</strong><p>الاستغفار شفاء للأبدان والقلوب — مع الأخذ بالأسباب</p></div></div>
+    <div class="story-card reveal"><div class="story-country"><span class="flag">🇲🇦</span>المغرب</div><h4>الشاب الذي وجد عمله بعد سنتين</h4><p>شاب من مدينة فاس قضى سنتين يبحث عن عمل بلا نتيجة. بدأ يكثر من الاستغفار في الثلث الأخير من الليل. يقول: "في أحد الأيام قابلت مدير شركة يبحث عن موظف بنفس تخصصي. بدأت العمل في الأسبوع التالي."</p><div class="story-lesson"><strong>✦ العبرة:</strong><p>من لزم الاستغفار جعل الله له من كل ضيق مخرجًا</p></div></div>
+    <div class="story-card reveal"><div class="story-country"><span class="flag">🇹🇷</span>تركيا</div><h4>الزوجان اللذان رُزقا بعد ١٠ سنوات</h4><p>زوجان من إسطنبول انتظرا الإنجاب عشر سنوات. نصحهم شيخ بقراءة سورة نوح والإكثار من الاستغفار. بعد ٨ أشهر جاء الخبر السعيد — وقال الطبيب: هذا أمر مفاجئ.</p><div class="story-lesson"><strong>✦ العبرة:</strong><p>"ويمددكم بأموال وبنين" — وعد الله حق</p></div></div>
+    <div class="story-card reveal"><div class="story-country"><span class="flag">🇮🇩</span>إندونيسيا</div><h4>القرية التي نزل عليها المطر</h4><p>يحكي إمام مسجد في جاوة أن قريته عانت من جفاف شديد. جمع أهل القرية يستغفرون لساعات. يقول: "قبل أن ننتهي، بدأ المطر ينزل بغزارة. بكى الجميع من الفرح."</p><div class="story-lesson"><strong>✦ العبرة:</strong><p>"يُرسل السماء عليكم مدرارًا"</p></div></div>
+    <div class="story-card reveal"><div class="story-country"><span class="flag">🇯🇴</span>الأردن</div><h4>الطالبة التي نجحت بعد الرسوب</h4><p>طالبة من عمّان رسبت في مادة مهمة مرتين. بدأت تستغفر ١٠٠٠ مرة يوميًا وتدرس بجد. تقول: "شعرت بتغير كبير في قدرتي على الفهم. نجحت بتقدير ممتاز."</p><div class="story-lesson"><strong>✦ العبرة:</strong><p>الاستغفار يفتح أبواب الفهم والعلم والحكمة</p></div></div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="videos-section" id="videos">
+  <div class="section-header reveal"><span class="section-icon">🎬</span><h2>فيديوهات عن فضل الاستغفار</h2><div class="section-divider"></div><p>مقاطع مؤثرة ومفيدة من علماء ودعاة تشرح فضل الاستغفار وأثره</p></div>
+
+  <h3 class="video-category-label reveal">📌 محمد حجازي — الاستغفار وسورة البقرة</h3>
+  <div class="videos-grid">
+    <div class="video-card reveal"><div class="video-wrapper"><iframe src="https://www.youtube.com/embed/sB1a-JwthfE" title="محمد حجازي - مدد المال بالاستغفار" loading="lazy" allowfullscreen></iframe></div><div class="video-info"><h4>منذ أن لزمت الاستغفار ومدد المال لا ينفذ</h4><p>قصة حقيقية عن أثر الاستغفار في الرزق</p></div></div>
+    <div class="video-card reveal"><div class="video-wrapper"><iframe src="https://www.youtube.com/embed/nT17edeUW3M" title="محمد حجازي - أوراد وقصص" loading="lazy" allowfullscreen></iframe></div><div class="video-info"><h4>أوراد الاستغفار — قصص تفرح القلب</h4><p>قصص المستغفرين وأصحاب سورة البقرة</p></div></div>
+    <div class="video-card reveal"><div class="video-wrapper"><iframe src="https://www.youtube.com/embed/Wh1OtLFTC9Y" title="محمد حجازي - طريقة الاستغفار للشفاء" loading="lazy" allowfullscreen></iframe></div><div class="video-info"><h4>طريقة الاستغفار للشفاء</h4><p>كيف يكون الاستغفار سببًا للشفاء بإذن الله</p></div></div>
+  </div>
+
+  <h3 class="video-category-label reveal">📌 علماء ودعاة</h3>
+  <div class="videos-grid">
+    <div class="video-card reveal"><div class="video-wrapper"><iframe src="https://www.youtube.com/embed/Y_ABXbcUD9s" title="فضائل الاستغفار - العريفي" loading="lazy" allowfullscreen></iframe></div><div class="video-info"><h4>فضائل الاستغفار وأبواب الرزق</h4><p>د. محمد العريفي</p></div></div>
+    <div class="video-card reveal"><div class="video-wrapper"><iframe src="https://www.youtube.com/embed/CWmGwA-HPzU" title="فضل الاستغفار - مشاري الخراز" loading="lazy" allowfullscreen></iframe></div><div class="video-info"><h4>فضل الاستغفار في رفع البلاء</h4><p>الشيخ مشاري الخراز</p></div></div>
+    <div class="video-card reveal"><div class="video-wrapper"><iframe src="https://www.youtube.com/embed/-kDA0fBXguU" title="قصة عجيبة - سعد العتيق" loading="lazy" allowfullscreen></iframe></div><div class="video-info"><h4>قصة مدهشة في فضل الاستغفار</h4><p>الشيخ سعد العتيق</p></div></div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="tips-section" id="tips">
+  <div class="section-header reveal"><span class="section-icon">💡</span><h2>نصائح للمداومة على الاستغفار</h2><div class="section-divider"></div><p>خطوات عملية تساعدك على جعل الاستغفار جزءًا من يومك</p></div>
+  <div class="tips-container">
+    <div class="tip-item reveal"><div class="tip-number">١</div><div class="tip-content"><h4>اربط الاستغفار بعاداتك اليومية</h4><p>استغفر وأنت في طريقك للعمل، أثناء الانتظار، قبل النوم. اربطه بأشياء تفعلها يوميًا حتى يصبح عادة تلقائية.</p></div></div>
+    <div class="tip-item reveal"><div class="tip-number">٢</div><div class="tip-content"><h4>استخدم العدّاد أو المسبحة</h4><p>حدد لنفسك عددًا يوميًا (١٠٠ أو ٥٠٠ أو ١٠٠٠) وتابع عدّك بالمسبحة أو بالعدّاد الإلكتروني أدناه.</p></div></div>
+    <div class="tip-item reveal"><div class="tip-number">٣</div><div class="tip-content"><h4>استغفر بقلبك قبل لسانك</h4><p>الاستغفار الحقيقي ليس مجرد تحريك اللسان. استحضر عظمة الله ورحمته، واشعر بمعنى كل كلمة.</p></div></div>
+    <div class="tip-item reveal"><div class="tip-number">٤</div><div class="tip-content"><h4>اختر أوقات الإجابة</h4><p>الثلث الأخير من الليل، بين الأذان والإقامة، في السجود، يوم الجمعة — أوقات مباركة يُستجاب فيها الدعاء.</p></div></div>
+    <div class="tip-item reveal"><div class="tip-number">٥</div><div class="tip-content"><h4>نوّع في صيغ الاستغفار</h4><p>قل "أستغفر الله"، "أستغفر الله العظيم وأتوب إليه"، "رب اغفر لي"، وسيد الاستغفار. التنويع يُحيي القلب.</p></div></div>
+  </div>
+</section>
+
+<!-- COUNTER -->
+<section class="counter-section" id="counter">
+  <div class="section-header reveal"><span class="section-icon">📿</span><h2>عدّاد الاستغفار</h2><div class="section-divider"></div><p>ابدأ الآن واستغفر الله — اضغط الزر مع كل "أستغفر الله"</p></div>
+  <div class="counter-widget reveal">
+    <div class="counter-goals">
+      <button class="goal-chip" data-goal="100">١٠٠</button>
+      <button class="goal-chip active" data-goal="500">٥٠٠</button>
+      <button class="goal-chip" data-goal="1000">١٠٠٠</button>
+    </div>
+    <div class="counter-ring-wrap">
+      <svg class="counter-ring" viewBox="0 0 200 200">
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#E8D48B"/>
+            <stop offset="100%" stop-color="#A07D2E"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-track" cx="100" cy="100" r="88"></circle>
+        <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="88"></circle>
+      </svg>
+      <div class="counter-ring-center">
+        <div class="counter-display" id="counterDisplay">٠</div>
+        <div class="counter-goal-label" id="goalLabel">من ٥٠٠</div>
+      </div>
+    </div>
+    <div class="counter-label">عدد مرات الاستغفار اليوم</div>
+    <button class="counter-btn" id="counterBtn">أستغفر الله</button>
+    <div class="counter-stats">
+      <div class="counter-stat"><div class="cs-num" id="statToday">٠</div><div class="cs-label">اليوم</div></div>
+      <div class="counter-stat"><div class="cs-num" id="statTotal">٠</div><div class="cs-label">الإجمالي</div></div>
+    </div>
+    <div class="counter-controls"><button class="counter-reset" id="resetBtn">إعادة عدّاد اليوم</button></div>
+    <p style="margin-top:1.5rem; color: var(--text-light); font-size: 0.85rem;">العدّاد يُحفظ تلقائيًا حتى تعود مرة أخرى 🤍</p>
+  </div>
+</section>
+
+<!-- DUA -->
+<section class="dua-section">
+  <div class="dua-content reveal">
+    <div class="dua-text" id="duaText">اللَّهُمَّ أَنتَ رَبِّي لا إِلَهَ إِلَّا أَنتَ، خَلَقتَنِي وَأَنا عَبدُكَ، وَأَنا عَلى عَهدِكَ وَوَعدِكَ مَا استَطَعتُ، أَعُوذُ بِكَ مِن شَرِّ مَا صَنَعتُ، أَبُوءُ لَكَ بِنِعمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنبِي، فَاغفِر لِي فَإِنَّهُ لا يَغفِرُ الذُّنُوبَ إِلَّا أَنتَ</div>
+    <div class="dua-translation">هذا هو سيد الاستغفار — أعظم دعاء للمغفرة. من قاله موقنًا به حين يُمسي فمات من ليلته دخل الجنة.</div>
+    <div class="dua-source">رواه البخاري عن شداد بن أوس رضي الله عنه</div>
+    <button class="dua-copy" id="duaCopy">📋 نسخ الدعاء</button>
+  </div>
+</section>
+
+<footer class="footer">
+  <p class="footer-dua">اللهم اجعلنا من المستغفرين التوابين، واغفر لنا ولوالدينا وللمسلمين أجمعين</p>
+  <div class="footer-share">
+    <button id="shareBtn" aria-label="مشاركة" title="مشاركة الصفحة">🔗</button>
+    <button id="shareWhatsapp" aria-label="مشاركة عبر واتساب" title="واتساب">💬</button>
+    <button id="shareTwitter" aria-label="مشاركة عبر تويتر" title="X / تويتر">𝕏</button>
+  </div>
+  <p>صُمّمت هذه الصفحة حبًا في نشر الخير — انشرها لتكون لك صدقة جارية</p>
+  <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.5;">﴿ وَذَكِّرْ فَإِنَّ الذِّكْرَىٰ تَنفَعُ الْمُؤْمِنِينَ ﴾</p>
+</footer>
+
+<!-- Floating buttons -->
+<button class="fab back-to-top" id="backToTop" aria-label="العودة للأعلى" title="العودة للأعلى">↑</button>
+<button class="fab quick-count" id="quickCount" aria-label="عدّاد سريع" title="استغفر بسرعة">
+  <span class="qc-label">استغفر</span><span class="qc-num" id="quickNum">٠</span>
+</button>
+
+<div class="toast" id="toast"><span id="toastText"></span></div>
+
+<script>
+'use strict';
+
+const toArabicNum = n => n.toString().replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+/* ===== THEME ===== */
+const root = document.documentElement;
+const themeToggle = document.getElementById('themeToggle');
+const savedTheme = localStorage.getItem('istighfar_theme') || 'light';
+root.setAttribute('data-theme', savedTheme);
+themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+themeToggle.addEventListener('click', () => {
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('istighfar_theme', next);
+});
+
+/* ===== NAV + PROGRESS ===== */
+const navbar = document.getElementById('navbar');
+const progressBar = document.getElementById('progressBar');
+const navAnchors = Array.from(document.querySelectorAll('.nav-links a'));
+const sections = navAnchors.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+function onScroll() {
+  const y = window.scrollY;
+  navbar.classList.toggle('scrolled', y > 100);
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (docH > 0 ? (y / docH) * 100 : 0) + '%';
+
+  // active section
+  let current = '';
+  const mid = y + window.innerHeight * 0.35;
+  sections.forEach(sec => { if (sec.offsetTop <= mid) current = sec.id; });
+  navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+
+  // floating buttons
+  backToTop.classList.toggle('show', y > 600);
+  quickCount.classList.toggle('show', y > 600);
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+
+/* ===== REVEAL (IntersectionObserver) ===== */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ===== HERO PARTICLES ===== */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const wrap = document.getElementById('particles');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('span');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    const size = 3 + Math.random() * 5;
+    p.style.width = p.style.height = size + 'px';
+    p.style.animationDuration = (9 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    wrap.appendChild(p);
+  }
+})();
+
+/* ===== COUNTER ===== */
+const display = document.getElementById('counterDisplay');
+const goalLabel = document.getElementById('goalLabel');
+const statToday = document.getElementById('statToday');
+const statTotal = document.getElementById('statTotal');
+const quickNum = document.getElementById('quickNum');
+const ring = document.getElementById('ringProgress');
+const toastEl = document.getElementById('toast');
+const toastText = document.getElementById('toastText');
+
+const R = 88, CIRC = 2 * Math.PI * R;
+ring.style.strokeDasharray = CIRC;
+ring.style.strokeDashoffset = CIRC;
+
+const todayKey = new Date().toISOString().slice(0, 10);
+let store = JSON.parse(localStorage.getItem('istighfar_data') || '{}');
+if (store.date !== todayKey) { store = { date: todayKey, today: 0, total: store.total || 0, goal: store.goal || 500 }; }
+if (!store.total) store.total = 0;
+if (!store.goal) store.goal = 500;
+let count = store.today;
+let total = store.total;
+let goal = store.goal;
+
+function save() {
+  store = { date: todayKey, today: count, total: total, goal: goal };
+  localStorage.setItem('istighfar_data', JSON.stringify(store));
+}
+
+function updateRing() {
+  const pct = Math.min(count / goal, 1);
+  ring.style.strokeDashoffset = CIRC * (1 - pct);
+}
+
+function render() {
+  display.textContent = toArabicNum(count);
+  goalLabel.textContent = 'من ' + toArabicNum(goal);
+  statToday.textContent = toArabicNum(count);
+  statTotal.textContent = toArabicNum(total);
+  quickNum.textContent = toArabicNum(count);
+  updateRing();
+  document.querySelectorAll('.goal-chip').forEach(c => c.classList.toggle('active', +c.dataset.goal === goal));
+}
+
+let toastTimer;
+function showToast(msg) {
+  toastText.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3000);
+}
+
+const MILESTONES = [33, 100, 300, 500, 1000];
+function increment() {
+  count++; total++;
+  display.classList.add('pulse');
+  setTimeout(() => display.classList.remove('pulse'), 200);
+  if (navigator.vibrate) navigator.vibrate(15);
+  if (MILESTONES.includes(count)) showToast('🎉 ما شاء الله! وصلت ' + toArabicNum(count) + ' استغفار');
+  else if (count === goal) showToast('🤍 بارك الله فيك — أكملت هدف اليوم!');
+  render();
+  save();
+}
+
+document.getElementById('counterBtn').addEventListener('click', increment);
+document.getElementById('quickCount').addEventListener('click', increment);
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (confirm('هل تريد إعادة عدّاد اليوم إلى الصفر؟ (لن يتأثر الإجمالي)')) {
+    count = 0; render(); save();
+  }
+});
+
+document.querySelectorAll('.goal-chip').forEach(chip => {
+  chip.addEventListener('click', () => { goal = +chip.dataset.goal; render(); save(); });
+});
+
+// keyboard: space to count when counter visible
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' && document.activeElement === document.getElementById('counterBtn')) {
+    e.preventDefault(); increment();
+  }
+});
+
+render();
+
+/* ===== COPY DUA ===== */
+document.getElementById('duaCopy').addEventListener('click', () => {
+  const text = document.getElementById('duaText').textContent.trim();
+  navigator.clipboard?.writeText(text).then(() => showToast('✅ تم نسخ الدعاء')).catch(() => {});
+});
+
+/* ===== SHARE ===== */
+const shareUrl = window.location.href;
+const shareTitle = 'فضل الاستغفار — باب الرحمة والفرج';
+document.getElementById('shareBtn').addEventListener('click', async () => {
+  if (navigator.share) {
+    try { await navigator.share({ title: shareTitle, url: shareUrl }); } catch (e) {}
+  } else {
+    navigator.clipboard?.writeText(shareUrl).then(() => showToast('✅ تم نسخ رابط الصفحة'));
+  }
+});
+document.getElementById('shareWhatsapp').addEventListener('click', () => {
+  window.open('https://wa.me/?text=' + encodeURIComponent(shareTitle + ' ' + shareUrl), '_blank');
+});
+document.getElementById('shareTwitter').addEventListener('click', () => {
+  window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareTitle) + '&url=' + encodeURIComponent(shareUrl), '_blank');
+});
+
+/* ===== SMOOTH NAV ===== */
+const backToTop = document.getElementById('backToTop');
+const quickCount = document.getElementById('quickCount');
+backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+document.querySelectorAll('.navbar a, .cta-arrow, .hero-cta a').forEach(a => {
+  a.addEventListener('click', e => {
+    const href = a.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+onScroll();
+</script>
+</body>
+</html>
